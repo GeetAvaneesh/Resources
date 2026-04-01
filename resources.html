@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Engineering Intern Learning Roadmap</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #1a1d27;
+    --card2: #22263a;
+    --border: #2e3250;
+    --accent1: #6c63ff;
+    --accent2: #00d4aa;
+    --accent3: #ff6b6b;
+    --accent4: #ffa94d;
+    --accent5: #74b9ff;
+    --text: #e8eaf6;
+    --muted: #8892b0;
+    --tag-bg: #2a2d45;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; padding: 24px; max-width: 1100px; margin: auto; }
+  h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 4px; }
+  .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 28px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+  .tab { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); cursor: pointer; font-size: 0.88rem; font-weight: 500; transition: all 0.2s; }
+  .tab:hover { border-color: var(--accent1); color: var(--text); }
+  .tab.active { background: var(--accent1); border-color: var(--accent1); color: #fff; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .hero-card { background: linear-gradient(135deg, var(--accent1)22, var(--accent2)11); border: 1px solid var(--accent1)44; border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+  .hero-card h2 { font-size: 1.3rem; margin-bottom: 8px; }
+  .hero-card p { color: var(--muted); font-size: 0.93rem; line-height: 1.6; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .card h3 { font-size: 1rem; font-weight: 600; }
+  .card p, .card li { font-size: 0.87rem; color: var(--muted); line-height: 1.65; }
+  .card ul { padding-left: 18px; }
+  .card ul li { margin-bottom: 4px; }
+  .tag { display: inline-block; background: var(--tag-bg); color: var(--accent2); border-radius: 6px; padding: 2px 9px; font-size: 0.75rem; font-weight: 600; margin-right: 4px; margin-top: 8px; }
+  .tag.warn { color: var(--accent4); }
+  .tag.info { color: var(--accent5); }
+  .tag.danger { color: var(--accent3); }
+  .resource-list { display: flex; flex-direction: column; gap: 12px; }
+  .resource { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; display: flex; align-items: flex-start; gap: 14px; }
+  .resource-icon { font-size: 1.4rem; margin-top: 2px; }
+  .resource-body h4 { font-size: 0.95rem; margin-bottom: 3px; }
+  .resource-body p { font-size: 0.83rem; color: var(--muted); }
+  .resource-body a { color: var(--accent1); text-decoration: none; font-size: 0.82rem; }
+  .resource-body a:hover { text-decoration: underline; }
+  .code-block { background: #0d1117; border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 10px 0; font-family: 'Fira Code', monospace; font-size: 0.82rem; overflow-x: auto; color: #c9d1d9; line-height: 1.7; }
+  .code-block .kw { color: #ff79c6; }
+  .code-block .fn { color: #50fa7b; }
+  .code-block .str { color: #f1fa8c; }
+  .code-block .cm { color: #6272a4; }
+  .step { display: flex; gap: 14px; margin-bottom: 16px; align-items: flex-start; }
+  .step-num { width: 30px; height: 30px; border-radius: 50%; background: var(--accent1); color: #fff; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .step-body h4 { font-size: 0.95rem; margin-bottom: 3px; }
+  .step-body p { font-size: 0.86rem; color: var(--muted); }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; margin-left: 8px; }
+  .pill.free { background: #00d4aa22; color: var(--accent2); border: 1px solid var(--accent2)44; }
+  .pill.paid { background: #ffa94d22; color: var(--accent4); border: 1px solid var(--accent4)44; }
+  .pill.official { background: #6c63ff22; color: var(--accent1); border: 1px solid var(--accent1)44; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th { text-align: left; padding: 10px 14px; background: var(--card2); color: var(--accent1); font-size: 0.82rem; font-weight: 600; border-bottom: 1px solid var(--border); }
+  td { padding: 10px 14px; font-size: 0.84rem; color: var(--muted); border-bottom: 1px solid var(--border)88; }
+  td:first-child { color: var(--text); font-weight: 500; font-family: monospace; }
+  tr:hover td { background: var(--card2); }
+  .alert { border-left: 3px solid var(--accent4); background: var(--accent4)11; border-radius: 0 10px 10px 0; padding: 12px 16px; margin: 12px 0; font-size: 0.87rem; color: var(--muted); }
+  .alert strong { color: var(--accent4); }
+</style>
+</head>
+<body>
+
+<h1>🚀 Data Engineering Intern Roadmap</h1>
+<p class="subtitle">Your complete guide to DLT, Agentic AI with Claude, Git/GitHub, and Prefect — from zero to production.</p>
+
+<div class="tabs">
+  <div class="tab active" onclick="show('dlt')">📦 DLT</div>
+  <div class="tab" onclick="show('pipeline')">🔗 Your Pipeline (Sheets → ClickHouse)</div>
+  <div class="tab" onclick="show('prefect')">⚙️ Prefect</div>
+  <div class="tab" onclick="show('agents')">🤖 Agentic AI & Claude</div>
+  <div class="tab" onclick="show('git')">🌿 Git & GitHub</div>
+  <div class="tab" onclick="show('resources')">📚 All Resources</div>
+</div>
+
+<!-- ==================== DLT ==================== -->
+<div class="section active" id="s-dlt">
+  <div class="hero-card">
+    <h2>📦 DLT — Data Load Tool</h2>
+    <p>dlt (data load tool) is an open-source Python library that extracts data from messy sources and loads it into well-structured datasets. Think of it as the "EL" in ELT — it handles extraction and loading, while you handle transformation (often with dbt or SQL). It runs anywhere Python runs — your laptop, AWS Lambda, Airflow, GitHub Actions — with zero backend setup needed.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-header">
+        <div class="icon" style="background:#6c63ff22">🧠</div>
+        <h3>Core Concepts</h3>
+      </div>
+      <ul>
+        <li><strong>Source</strong> — Where data comes from (Google Sheets, REST API, SQL DB, CSV, etc.)</li>
+        <li><strong>Resource</strong> — A single "table" or stream of data from a source, defined with <code>@dlt.resource</code></li>
+        <li><strong>Pipeline</strong> — The object that connects a source to a destination and runs the load</li>
+        <li><strong>Destination</strong> — Where data lands (ClickHouse, BigQuery, DuckDB, Snowflake, etc.)</li>
+        <li><strong>Schema</strong> — dlt infers column types automatically and evolves the schema as data changes</li>
+        <li><strong>Incremental loading</strong> — Load only new/changed data using cursors (e.g., updated_at)</li>
+      </ul>
+      <span class="tag">ELT</span><span class="tag warn">Python-native</span>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon" style="background:#00d4aa22">⚡</div>
+        <h3>Why dlt over alternatives?</h3>
+      </div>
+      <ul>
+        <li><strong>vs Fivetran/Airbyte</strong> — dlt is free, code-first, no SaaS cost, full control</li>
+        <li><strong>vs custom scripts</strong> — dlt gives you schema evolution, retries, normalization for free</li>
+        <li><strong>vs Spark/Kafka</strong> — Much simpler, perfect for small-medium pipelines</li>
+        <li><strong>Schema evolution</strong> — If a new column appears in your Google Sheet, dlt auto-adds it to ClickHouse</li>
+        <li><strong>Nested data</strong> — Flattens JSON automatically into relational tables</li>
+      </ul>
+      <span class="tag">Open Source</span><span class="tag">Apache 2.0</span>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon" style="background:#ff6b6b22">🗂️</div>
+        <h3>Write Dispositions</h3>
+      </div>
+      <ul>
+        <li><strong>append</strong> — Always add new rows. Good for logs/events.</li>
+        <li><strong>replace</strong> — Drop and reload everything. Good for small reference tables.</li>
+        <li><strong>merge</strong> — Upsert using a primary key. Good for slowly changing data (like your Sheets data).</li>
+      </ul>
+      <div class="alert"><strong>For Google Sheets → ClickHouse:</strong> Use <code>replace</code> for small datasets or <code>merge</code> with a unique row ID if you want incremental updates.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="icon" style="background:#ffa94d22">🗝️</div>
+        <h3>Config & Secrets</h3>
+      </div>
+      <p>dlt uses two files inside a <code>.dlt/</code> folder:</p>
+      <ul style="margin-top:8px">
+        <li><strong>config.toml</strong> — Non-secret settings (dataset name, table name). Safe to commit to Git.</li>
+        <li><strong>secrets.toml</strong> — API keys, passwords, credentials. <strong>Never commit this to Git!</strong> Add it to <code>.gitignore</code>.</li>
+      </ul>
+      <span class="tag danger">⚠️ Never commit secrets.toml</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <h3 style="margin-bottom:16px;color:var(--accent2)">📝 Minimal Working Example</h3>
+  <div class="code-block">
+<span class="cm"># pip install dlt[clickhouse]</span>
+<span class="kw">import</span> dlt
+
+<span class="cm"># Define a resource (a table)</span>
+<span class="kw">@</span><span class="fn">dlt.resource</span>(table_name=<span class="str">"sales_data"</span>, write_disposition=<span class="str">"replace"</span>)
+<span class="kw">def</span> <span class="fn">get_sheet_data</span>():
+    <span class="cm"># your data extraction logic here (list of dicts)</span>
+    <span class="kw">yield</span> [
+        {<span class="str">"id"</span>: 1, <span class="str">"product"</span>: <span class="str">"Widget"</span>, <span class="str">"revenue"</span>: 500},
+        {<span class="str">"id"</span>: 2, <span class="str">"product"</span>: <span class="str">"Gadget"</span>, <span class="str">"revenue"</span>: 800},
+    ]
+
+<span class="cm"># Create and run the pipeline</span>
+pipeline = <span class="fn">dlt.pipeline</span>(
+    pipeline_name=<span class="str">"sheets_to_clickhouse"</span>,
+    destination=<span class="str">"clickhouse"</span>,
+    dataset_name=<span class="str">"raw_data"</span>
+)
+
+load_info = pipeline.<span class="fn">run</span>(<span class="fn">get_sheet_data</span>())
+<span class="fn">print</span>(load_info)
+  </div>
+</div>
+
+<!-- ==================== PIPELINE ==================== -->
+<div class="section" id="s-pipeline">
+  <div class="hero-card">
+    <h2>🔗 Your Exact Task: Google Sheets → ClickHouse</h2>
+    <p>This is what you'll actually build at your company. Here's a step-by-step breakdown of the full pipeline using dlt — the exact use case dlt officially supports.</p>
+  </div>
+
+  <h3 style="margin-bottom:16px;color:var(--accent2)">Step-by-Step Setup</h3>
+
+  <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Install dlt with ClickHouse extras</h4><p><code>pip install "dlt[clickhouse, google-sheets]"</code> — installs dlt + ClickHouse driver + Google Sheets auth</p></div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Initialize the pipeline via CLI</h4><p>Run: <code>dlt init google_sheets clickhouse</code> — This generates a ready-to-go folder structure with <code>google_sheets_pipeline.py</code>, <code>.dlt/config.toml</code>, and <code>.dlt/secrets.toml</code>.</p></div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Set up Google Sheets API credentials</h4><p>Go to Google Cloud Console → Create a Service Account → Download JSON key → Share your Google Sheet with the service account email. Put the JSON credentials in <code>secrets.toml</code>.</p></div></div>
+  <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Configure ClickHouse credentials in secrets.toml</h4><p>Add host, port, username, password, and database name. dlt uses port 9000 (native) or 8123 (HTTP). Use HTTP port for local staging.</p></div></div>
+  <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Run the pipeline</h4><p><code>python google_sheets_pipeline.py</code> — dlt will read the sheet, infer schema, create table in ClickHouse, and load data.</p></div></div>
+  <div class="step"><div class="step-num">6</div><div class="step-body"><h4>Orchestrate with Prefect (next tab!)</h4><p>Wrap the pipeline run inside a Prefect <code>@flow</code> to schedule it, add retries, and monitor runs in the Prefect UI.</p></div></div>
+
+  <hr class="divider">
+  <h3 style="margin-bottom:16px;color:var(--accent2)">📝 Full Pipeline Code</h3>
+  <div class="code-block">
+<span class="cm"># google_sheets_pipeline.py</span>
+<span class="kw">import</span> dlt
+<span class="kw">from</span> dlt.sources.google_sheets <span class="kw">import</span> google_spreadsheet
+
+<span class="cm"># .dlt/secrets.toml stores your Google and ClickHouse creds</span>
+pipeline = <span class="fn">dlt.pipeline</span>(
+    pipeline_name=<span class="str">"sheets_to_clickhouse"</span>,
+    destination=<span class="str">"clickhouse"</span>,
+    dataset_name=<span class="str">"raw"</span>
+)
+
+source = <span class="fn">google_spreadsheet</span>(
+    spreadsheet_url_or_id=<span class="str">"YOUR_SHEET_ID"</span>,
+    range_names=[<span class="str">"Sheet1!A:Z"</span>]  <span class="cm"># or name specific ranges</span>
+)
+
+load_info = pipeline.<span class="fn">run</span>(source)
+<span class="fn">print</span>(load_info)
+  </div>
+
+  <div class="alert"><strong>ClickHouse quirk:</strong> dlt uses JSONL format (not Parquet) by default with ClickHouse. Tables will be prefixed with your dataset name (e.g., <code>raw__Sheet1</code>). This is normal behavior.</div>
+
+  <h3 style="margin-bottom:12px;margin-top:20px;color:var(--accent2)">🔐 secrets.toml Structure</h3>
+  <div class="code-block">
+<span class="cm"># .dlt/secrets.toml — NEVER commit this file!</span>
+
+[sources.google_sheets.credentials]
+project_id = <span class="str">"your-project-id"</span>
+private_key = <span class="str">"-----BEGIN PRIVATE KEY-----\n..."</span>
+client_email = <span class="str">"your-sa@your-project.iam.gserviceaccount.com"</span>
+
+[destination.clickhouse.credentials]
+database = <span class="str">"default"</span>
+username = <span class="str">"default"</span>
+password = <span class="str">"your_password"</span>
+host = <span class="str">"localhost"</span>
+port = 9000
+http_port = 8123
+secure = 0
+  </div>
+</div>
+
+<!-- ==================== PREFECT ==================== -->
+<div class="section" id="s-prefect">
+  <div class="hero-card">
+    <h2>⚙️ Prefect — Workflow Orchestration</h2>
+    <p>Prefect is a Python-native orchestration framework. Think of it as a traffic marshal for your data pipelines — it runs tasks in order, handles failures with retries, and gives you a UI to monitor everything. Unlike Airflow, there are no DAG files, no complex setup — it's just Python with decorators.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-header"><div class="icon" style="background:#00d4aa22">🧱</div><h3>Core Building Blocks</h3></div>
+      <ul>
+        <li><strong>@task</strong> — A single unit of work (e.g., fetch data, clean data, load data)</li>
+        <li><strong>@flow</strong> — A collection of tasks that run in a defined order. This is your pipeline.</li>
+        <li><strong>Deployment</strong> — A scheduled version of your flow (like a cron job)</li>
+        <li><strong>Work Pool</strong> — The infrastructure where your flows actually run</li>
+        <li><strong>Blocks</strong> — Reusable config/credential storage (e.g., store ClickHouse creds)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="icon" style="background:#ffa94d22">🌟</div><h3>Why Prefect over Airflow?</h3></div>
+      <ul>
+        <li>No rigid DAG files — write normal Python functions</li>
+        <li>Start a local server with one command: <code>prefect server start</code></li>
+        <li>Free Prefect Cloud tier available</li>
+        <li>Dynamic workflows — make decisions at runtime</li>
+        <li>Better error messages and UI observability</li>
+        <li>Native integration with dlt pipelines</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <h3 style="margin-bottom:16px;color:var(--accent2)">📝 Prefect + dlt Together (Your Use Case)</h3>
+  <div class="code-block">
+<span class="kw">from</span> prefect <span class="kw">import</span> flow, task
+<span class="kw">import</span> dlt
+<span class="kw">from</span> dlt.sources.google_sheets <span class="kw">import</span> google_spreadsheet
+
+<span class="kw">@</span><span class="fn">task</span>(retries=3, retry_delay_seconds=30, log_prints=<span class="kw">True</span>)
+<span class="kw">def</span> <span class="fn">load_sheets_to_clickhouse</span>():
+    pipeline = <span class="fn">dlt.pipeline</span>(
+        pipeline_name=<span class="str">"sheets_pipeline"</span>,
+        destination=<span class="str">"clickhouse"</span>,
+        dataset_name=<span class="str">"raw"</span>
+    )
+    source = <span class="fn">google_spreadsheet</span>(
+        spreadsheet_url_or_id=<span class="str">"YOUR_SHEET_ID"</span>,
+        range_names=[<span class="str">"Sheet1!A:Z"</span>]
+    )
+    info = pipeline.<span class="fn">run</span>(source)
+    <span class="fn">print</span>(f<span class="str">"Loaded: {info}"</span>)
+    <span class="kw">return</span> info
+
+<span class="kw">@</span><span class="fn">flow</span>(name=<span class="str">"Google Sheets → ClickHouse"</span>)
+<span class="kw">def</span> <span class="fn">main_pipeline</span>():
+    <span class="fn">load_sheets_to_clickhouse</span>()
+
+<span class="cm"># To schedule it: change last line to:</span>
+<span class="cm"># main_pipeline.serve(name="daily-run", cron="0 6 * * *")</span>
+
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    <span class="fn">main_pipeline</span>()
+  </div>
+
+  <h3 style="margin-bottom:12px;margin-top:20px;color:var(--accent2)">🖥️ Quick Start Commands</h3>
+  <div class="code-block">
+pip install prefect                  <span class="cm"># install</span>
+prefect server start                 <span class="cm"># start local UI at localhost:4200</span>
+python your_pipeline.py              <span class="cm"># run flow and see it in UI</span>
+prefect deployment build ...         <span class="cm"># create a scheduled deployment</span>
+prefect worker start --pool default  <span class="cm"># start a worker to execute flows</span>
+  </div>
+</div>
+
+<!-- ==================== AGENTS ==================== -->
+<div class="section" id="s-agents">
+  <div class="hero-card">
+    <h2>🤖 Agentic AI & Building Agents with Claude</h2>
+    <p>An AI agent is a system where a language model doesn't just respond — it perceives inputs, reasons, decides on actions, executes those actions using tools, and loops back to evaluate results in pursuit of a broader goal. Claude was designed with agentic use in mind from the ground up.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-header"><div class="icon" style="background:#6c63ff22">🧠</div><h3>What makes something an "Agent"?</h3></div>
+      <ul>
+        <li><strong>Tools</strong> — The agent can call functions: search web, run code, read files, call APIs</li>
+        <li><strong>Loop</strong> — It reasons → acts → observes result → reasons again (called a ReAct loop)</li>
+        <li><strong>Memory</strong> — It can store and retrieve context across steps</li>
+        <li><strong>Planning</strong> — It breaks complex goals into subtasks</li>
+        <li><strong>Autonomy</strong> — It can operate for many steps without human input</li>
+      </ul>
+      <span class="tag">ReAct Pattern</span><span class="tag warn">Tool Use</span>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="icon" style="background:#00d4aa22">⚡</div><h3>Why Claude for Agents?</h3></div>
+      <ul>
+        <li><strong>Long context</strong> — Can hold an entire codebase in context</li>
+        <li><strong>Reliable instruction following</strong> — Knows when NOT to act and when to ask</li>
+        <li><strong>Honest</strong> — Designed to avoid fabricating results (critical for autonomous tasks)</li>
+        <li><strong>Native tool support</strong> — Tool definitions are first-class in the API</li>
+        <li><strong>MCP support</strong> — Connect to 1000s of services without custom code</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="icon" style="background:#ff6b6b22">🏗️</div><h3>Ways to Build Claude Agents</h3></div>
+      <ul>
+        <li><strong>Raw Anthropic API</strong> — Direct API with tool definitions (most flexible)</li>
+        <li><strong>Claude Agent SDK</strong> — Built on top of Claude Code, gives agents a full computer</li>
+        <li><strong>LangChain / LangGraph</strong> — Popular framework, lots of integrations</li>
+        <li><strong>Model Context Protocol (MCP)</strong> — Standardized tool connections (Slack, GitHub, Notion, etc.)</li>
+        <li><strong>Claude Code</strong> — Terminal-based agent for coding tasks</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div class="icon" style="background:#74b9ff22">🔧</div><h3>Agent Architecture Patterns</h3></div>
+      <ul>
+        <li><strong>Single agent + tools</strong> — Simplest. One Claude + a set of tools it can call.</li>
+        <li><strong>Prompt chaining</strong> — Output of one LLM call feeds the next</li>
+        <li><strong>Routing</strong> — LLM decides which specialist agent handles a request</li>
+        <li><strong>Parallelization</strong> — Multiple agents work on subtasks simultaneously</li>
+        <li><strong>Orchestrator + subagents</strong> — One master agent delegates to specialized workers</li>
+      </ul>
+      <span class="tag info">Start simple!</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <h3 style="margin-bottom:16px;color:var(--accent2)">📝 Minimal Claude Agent (Raw API)</h3>
+  <div class="code-block">
+<span class="kw">import</span> anthropic
+
+client = anthropic.<span class="fn">Anthropic</span>()
+
+<span class="cm"># Define tools the agent can use</span>
+tools = [{
+    <span class="str">"name"</span>: <span class="str">"run_sql"</span>,
+    <span class="str">"description"</span>: <span class="str">"Run a SQL query on ClickHouse and return results"</span>,
+    <span class="str">"input_schema"</span>: {
+        <span class="str">"type"</span>: <span class="str">"object"</span>,
+        <span class="str">"properties"</span>: {
+            <span class="str">"query"</span>: {<span class="str">"type"</span>: <span class="str">"string"</span>, <span class="str">"description"</span>: <span class="str">"SQL query to run"</span>}
+        },
+        <span class="str">"required"</span>: [<span class="str">"query"</span>]
+    }
+}]
+
+messages = [{<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: <span class="str">"How many rows are in the sales table?"</span>}]
+
+<span class="cm"># Agent loop</span>
+<span class="kw">while True</span>:
+    response = client.messages.<span class="fn">create</span>(
+        model=<span class="str">"claude-sonnet-4-6"</span>,
+        max_tokens=1024,
+        tools=tools,
+        messages=messages
+    )
+    <span class="kw">if</span> response.stop_reason == <span class="str">"end_turn"</span>: <span class="kw">break</span>
+    <span class="cm"># Handle tool calls here, then loop back</span>
+  </div>
+
+  <div class="alert"><strong>Key principle:</strong> Start with the simplest architecture. Add complexity (multi-agent, parallelization) only when you've proven a simpler version doesn't work.</div>
+
+  <h3 style="margin-bottom:12px;margin-top:20px;color:var(--accent2)">MCP — Model Context Protocol</h3>
+  <div class="card" style="margin-top:0">
+    <p>MCP is a standard protocol that lets Claude connect to external services (Slack, GitHub, Notion, Jira, Gmail) without you writing custom API integration code. You just point Claude at an MCP server URL, and it gets access to those tools automatically. You're already connected to Notion, Slack, Figma, Jira, Google Calendar, Gmail, and Sentry via MCP in Claude.ai!</p>
+    <span class="tag">Standardized</span><span class="tag warn">No auth code needed</span><span class="tag info">1000+ servers</span>
+  </div>
+</div>
+
+<!-- ==================== GIT ==================== -->
+<div class="section" id="s-git">
+  <div class="hero-card">
+    <h2>🌿 Git & GitHub — Version Control Fundamentals</h2>
+    <p>Git is a version control system that tracks changes to your code. GitHub is where you host Git repositories online and collaborate with others. Every data engineering project you work on will use Git — it's non-negotiable.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-header"><div class="icon" style="background:#6c63ff22">🗺️</div><h3>The Mental Model</h3></div>
+      <p>Think of Git as a save system for code with a full history. Every save (commit) is a snapshot you can go back to anytime.</p>
+      <ul style="margin-top:8px">
+        <li><strong>Working Directory</strong> — Files on your computer right now</li>
+        <li><strong>Staging Area</strong> — Files you've selected for your next commit (<code>git add</code>)</li>
+        <li><strong>Local Repo</strong> — Your commit history on your machine</li>
+        <li><strong>Remote (GitHub)</strong> — The online copy everyone can access</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="icon" style="background:#00d4aa22">🌿</div><h3>Branching Strategy</h3></div>
+      <p>Branches let you work on new features without breaking the main codebase.</p>
+      <ul style="margin-top:8px">
+        <li><strong>main</strong> — Stable, production-ready code. Never push directly here.</li>
+        <li><strong>feature/my-feature</strong> — Your working branch. Branch off main.</li>
+        <li><strong>Pull Request (PR)</strong> — Ask to merge your branch into main. Team reviews it first.</li>
+      </ul>
+      <span class="tag">Branch early, branch often</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <h3 style="margin-bottom:12px;color:var(--accent2)">📋 Essential Commands Reference</h3>
+
+  <table>
+    <thead><tr><th>Command</th><th>What it does</th><th>When to use it</th></tr></thead>
+    <tbody>
+      <tr><td>git init</td><td>Initialize a new Git repo</td><td>Starting a new project</td></tr>
+      <tr><td>git clone &lt;url&gt;</td><td>Copy a remote repo to your machine</td><td>Starting work on an existing project</td></tr>
+      <tr><td>git status</td><td>Show what files have changed</td><td>Before every commit to check what's staged</td></tr>
+      <tr><td>git add .</td><td>Stage ALL changed files</td><td>Before committing everything</td></tr>
+      <tr><td>git add &lt;file&gt;</td><td>Stage a specific file</td><td>When you want to be selective</td></tr>
+      <tr><td>git commit -m "msg"</td><td>Save a snapshot with a message</td><td>After every logical unit of work</td></tr>
+      <tr><td>git push origin main</td><td>Upload your commits to GitHub</td><td>After committing locally</td></tr>
+      <tr><td>git pull</td><td>Download latest changes from GitHub</td><td>At the start of every work session</td></tr>
+      <tr><td>git branch &lt;name&gt;</td><td>Create a new branch</td><td>Before starting a new feature</td></tr>
+      <tr><td>git checkout &lt;branch&gt;</td><td>Switch to a branch</td><td>Moving between branches</td></tr>
+      <tr><td>git checkout -b &lt;name&gt;</td><td>Create AND switch to a branch</td><td>Shortcut for branch + checkout</td></tr>
+      <tr><td>git merge &lt;branch&gt;</td><td>Merge a branch into current</td><td>Combining feature back to main</td></tr>
+      <tr><td>git log --oneline</td><td>See compact commit history</td><td>Reviewing what was changed</td></tr>
+      <tr><td>git diff</td><td>See exact line-by-line changes</td><td>Before staging, to review changes</td></tr>
+      <tr><td>git stash</td><td>Temporarily save changes without committing</td><td>When you need to switch branch mid-work</td></tr>
+      <tr><td>git stash pop</td><td>Restore stashed changes</td><td>After coming back to the branch</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="divider">
+  <h3 style="margin-bottom:12px;color:var(--accent2)">🔄 The Typical Daily Workflow</h3>
+  <div class="code-block">
+<span class="cm"># 1. Start of day — get latest code</span>
+git pull
+
+<span class="cm"># 2. Create a branch for your task</span>
+git checkout -b feature/add-sheets-pipeline
+
+<span class="cm"># 3. Work on your code...</span>
+
+<span class="cm"># 4. Check what changed</span>
+git status
+git diff
+
+<span class="cm"># 5. Stage and commit</span>
+git add .
+git commit -m "feat: add Google Sheets to ClickHouse dlt pipeline"
+
+<span class="cm"># 6. Push to GitHub and open a Pull Request</span>
+git push origin feature/add-sheets-pipeline
+<span class="cm"># Then go to GitHub.com → open PR → request review</span>
+  </div>
+
+  <div class="alert"><strong>Golden rule:</strong> Never commit <code>secrets.toml</code>, <code>.env</code>, or any file with passwords/API keys. Create a <code>.gitignore</code> file and add these to it before your first commit.</div>
+</div>
+
+<!-- ==================== RESOURCES ==================== -->
+<div class="section" id="s-resources">
+  <div class="hero-card">
+    <h2>📚 Curated Resources — All in One Place</h2>
+    <p>The best free and paid resources, organised by topic. Start with the "Start Here" ones and work outward.</p>
+  </div>
+
+  <h3 style="margin-bottom:14px;color:var(--accent2)">📦 DLT Resources</h3>
+  <div class="resource-list">
+    <div class="resource">
+      <div class="resource-icon">📖</div>
+      <div class="resource-body">
+        <h4>Official dlt Docs <span class="pill official">Official</span><span class="pill free">Free</span></h4>
+        <p>The best single resource. Start with the Introduction, then the Tutorial, then the ClickHouse destination docs.</p>
+        <a href="https://dlthub.com/docs/intro" target="_blank">dlthub.com/docs/intro</a>
+      </div>
+    </div>
+    <div class="resource">
+      <div class="resource-icon">🎯</div>
+      <div class="resource-body">
+        <h4>Google Sheets → ClickHouse Official Guide <span class="pill official">Official</span><span class="pill free">Free</span></h4>
+        <p>The exact pipeline you need to build. Step-by-step CLI + code walkthrough.</p>
+        <a href="https://dlthub.com/docs/pipelines/google_sheets/load-data-with-python-from-google_sheets-to-clickhouse" target="_blank">dlthub.com/docs → Google Sheets to ClickHouse</a>
+      </div>
+    </div>
+    <div class="resource">
+      <div class="resource-icon">▶️</div>
+      <div class="resource-body">
+        <h4>dlt YouTube Channel <span class="pill free">Free</span></h4>
+        <p>Official video tutorials from the dltHub team. Best for visual learners — they walk through real pipelines.</p>
+        <a href="https://www.youtube.com/@dlt-hub" target="_blank">youtube.com/@dlt-hub</a>
+      </div>
+    </div>
+    <div class="resource">
+      <div class="resource-icon">🔗</div>
+      <div class="resource-body">
+        <h4>ClickHouse + dlt Official Integration Docs <span class="pill official">Official</span><span class="pill free">Free</span></h4>
+        <p>ClickHouse's own documentation on using dlt. Has important notes about quirks (dataset naming, JSON types).</p>
+        <a href="https://clickhouse.com/docs/integrations/data-ingestion/etl-tools/dlt-and-clickhouse" target="_blank">clickhouse.com/docs → dlt integration</a>
+      </div>
+    </div>
+    <div class="resource">
+      <div class="resource-icon">💬</div>
+      <div class="resource-body">
+        <h4>dlt Slack Community <span class="pill free">Free</span></h4>
+        <p>The most helpful community for dlt questions. The dltHub team actively responds. Join when you're stuck.</p>
+        <a href="https://dlthub.com/community" target="_blank">dlthub.com/community</a>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <h3 style="margin-bottom:14px;color:var(--accent2)">⚙️ Prefect Resources</h3>
+  <div class="resource-list">
+    <div class="resource">
+      <div class="resource-icon">📖</div>
+      <div class="resource-body">
+        <h4>Official Prefect Docs <span class="pill official">Official</span><span class="pill free">Free</span></h4>
+        <p>Start with "Quickstart" — you'll have a working scheduled flow in 15 minutes. Prefect's docs are excellent.</p>
+        <a href="https://docs.prefect.io/" target="_blank">docs.prefect.io</a>
+      </div>
+    </div>
+    <div class="resource">
+      <div class="resource-icon">📝</div>
+      <div class="resource-body">
+        <h4>DataCamp: Prefect for ML Workflows <span class="pill free">Free</span></h4>
+        <p>Very clear step-by-step tutorial covering flows, tasks, deployments, and Prefect Cloud. Great for beginners.</p>
+        <a href="https://www.datacamp.com/tutorial/ml-workflow-orchestration-with-prefect" target="_blank">datacamp.com → Prefect tutorial</a>
+      </div>
+    </div>
+    <div class="resource">
+      <div class="resource-icon">▶️</div>
+      <div class="resource-body">
+        <h4>Prefect YouTube Channel <span class="pill free">Free</span></h4>
+        <p>Official video tutorials and webinars from the Prefect team. Great visual walkthrough of the UI and deployments.</p>
+        <a href="https://www.youtube.com/@PrefectIO" target="_blank">youtube.com/@PrefectIO</a>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <h3 style="margin-bottom:14px;color:var(--accent2)">🤖 Agentic AI & Claude Resources</h3>
+  <div class="resource-list">
+    <div class="resource">
+      <div class="resource-icon">📖</div>
+      <div class="resource-body">
+        <h4>Anthropic: Building Effective Agents <span class="pill official">Official</span><span class="pill free">Free</span></h4>
+        <p>The definitive guide from Anthropic on agent patterns — from simple tool use to multi-agent orchestration. Required reading.</p>
+        <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank">anthropic.com/research/building-effective-agents</a>
+      </div>
+    </div>
+    <div class="resource">
+      <div class="resource-icon">📖</div>
+      <div class="resource-body">
+        <h4>Anthropic API Docs — Tool Use <span class="pill official">Official</span><span class="pill free">Free</span></h4>
+        <p>How to define and handle tool calls in the Anthropic API. This is the foundation of every Claude agent.</p>
+        <a href="https://docs.anthropic.com/en/docs/build-with-claude/tool-use" target="_blank">docs.anthropic.com → Tool Use</a>
+      </div>
+    </div>
+    <div class="resource">
+      <div class="resource-icon">📖</div>
+      <div class="resource-body">
+        <h4>Claude Agent SDK Guide <span class="pill official">Official</span><span class="pill free">Free</span></h4>
+        <p>How to build agents using the Claude Agent SDK — the same engine that powers Claude Code, now available as a library.</p>
+        <a href="https://claude.com/blog/building-agents-with-the-claude-agent-sdk" target="_blank">claude.com/blog → Building agents with the Agent SDK</a>
+      </div>
+    </div>
+    <div class="resource">
+      <div class="resource-icon">📝</div>
+      <div class="resource-body">
+        <h4>DEV.to: Build a Claude Agent from Scratch (Full Code) <span class="pill free">Free</span></h4>
+        <p>Hands-on tutorial building a real ReAct agent with Python. No frameworks — pure API. Great for understanding what's happening under the hood.</p>
+        <a href="https://dev.to/dextralabs/how-to-build-an-ai-agent-from-scratch-using-claude-api-with-full-code-4b40" target="_blank">dev.to → Claude agent from scratch</a>
+      </div>
+    </div>
+    <div class="resource">
+      <div class="resource-icon">📖</div>
+      <div class="resource-body">
+        <h4>MCP (Model Context Protocol) Docs <span class="pill official">Official</span><span class="pill free">Free</span></h4>
+        <p>Learn how MCP lets Claude connect to external services. You're already using it in Claude.ai (Notion, Slack, Jira, etc.).</p>
+        <a href="https://modelcontextprotocol.io/" target="_blank">modelcontextprotocol.io</a>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <h3 style="margin-bottom:14px;color:var(--accent2)">🌿 Git & GitHub Resources</h3>
+  <div class="resource-list">
+    <div class="resource">
+      <div class="resource-icon">▶️</div>
+      <div class="resource-body">
+        <h4>freeCodeCamp: Git & GitHub Crash Course (1 hr) <span class="pill free">Free</span> ⭐ START HERE</h4>
+        <p>The best beginner video. Covers everything: add, commit, push, pull, branches, merge, stash, rebase, pull requests — with real examples.</p>
+        <a href="https://www.freecodecamp.org/news/git-and-github-crash-course-for-beginners/" target="_blank">freecodecamp.org → Git crash course</a>
+      </div>
+    </div>
+    <div class="resource">
+      <div class="resource-icon">🎮</div>
+      <div class="resource-body">
+        <h4>Learn Git Branching (Interactive) <span class="pill free">Free</span> ⭐ MUST DO</h4>
+        <p>A visual, interactive tutorial where you run real Git commands and see the branch tree update in real time. The best way to understand branching and merging.</p>
+        <a href="https://learngitbranching.js.org/" target="_blank">learngitbranching.js.org</a>
+      </div>
+    </div>
+    <div class="resource">
+      <div class="resource-icon">📖</div>
+      <div class="resource-body">
+        <h4>Pro Git Book (Official) <span class="pill official">Official</span><span class="pill free">Free</span></h4>
+        <p>The definitive reference book, available free online. You don't need to read it all — use it as a reference when you need to understand something deeply.</p>
+        <a href="https://git-scm.com/book/en/v2" target="_blank">git-scm.com/book</a>
+      </div>
+    </div>
+    <div class="resource">
+      <div class="resource-icon">▶️</div>
+      <div class="resource-body">
+        <h4>Net Ninja: Git & GitHub for Beginners (YouTube Series) <span class="pill free">Free</span></h4>
+        <p>Excellent 12-part series covering everything from installation to forking and contributing to open source. Very beginner-friendly pace.</p>
+        <a href="https://www.youtube.com/playlist?list=PL4cUxeGkcC9goXbgTDQ0n_4TBzOO0ocPR" target="_blank">YouTube → Net Ninja Git series</a>
+      </div>
+    </div>
+    <div class="resource">
+      <div class="resource-icon">🎓</div>
+      <div class="resource-body">
+        <h4>Google: Introduction to Git and GitHub (Coursera) <span class="pill free">Free to audit</span></h4>
+        <p>Structured course from Google covering Git, GitHub, branches, merging, pull requests, and CI. Can be audited free. Good for a certificate.</p>
+        <a href="https://www.coursera.org/learn/introduction-git-github" target="_blank">coursera.org → Git and GitHub by Google</a>
+      </div>
+    </div>
+    <div class="resource">
+      <div class="resource-icon">🎓</div>
+      <div class="resource-body">
+        <h4>Udemy: The Complete Git & GitHub Course 2025 <span class="pill paid">~₹449</span></h4>
+        <p>Best paid option if you want one course that goes from scratch to advanced, including GUI tools like GitHub Desktop and VS Code Git. Good for visual learners.</p>
+        <a href="https://www.udemy.com/course/the-ultimate-git-github-course/" target="_blank">udemy.com → Complete Git & GitHub Course</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('s-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
